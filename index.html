@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#1b6b50">
+  <title>EcoHuella-Perú | Tu impacto ambiental universitario</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- BARRA LATERAL (Visible en PC) / HEADER SUPERIOR (Visible en Móvil) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">🌱</span>
+        <div>
+          <h1>EcoHuella-Perú</h1>
+          <span class="brand-sub">Comunidad Universitaria</span>
+        </div>
+      </div>
+
+      <!-- Navegación Desktop -->
+      <nav class="desktop-nav" role="tablist" aria-label="Navegación principal">
+        <button class="tab-btn active" data-target="tab-movilidad">
+          <span class="nav-icon">🚲</span> Movilidad y Rutas
+        </button>
+        <button class="tab-btn" data-target="tab-acciones">
+          <span class="nav-icon">🌿</span> Acciones a tu Medida
+        </button>
+        <button class="tab-btn" data-target="tab-metas">
+          <span class="nav-icon">🎯</span> Mis Metas <span class="badge-count" id="goalCountDesktop">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="privacy-badge" id="openPrivacy">
+          🔒 Privacidad de tus datos
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+      <!-- Header compacto solo para móvil -->
+      <header class="mobile-header">
+        <div class="mobile-brand">🌱 <strong>EcoHuella-Perú</strong></div>
+        <button class="privacy-badge-sm" id="openPrivacyMobile" aria-label="Información de privacidad">
+          🔒 Datos
+        </button>
+      </header>
+
+      <!-- SECCIÓN 1: COMPARADOR DE TRANSPORTE + GUÍA CICLISTA -->
+      <section id="tab-movilidad" class="section active">
+        <div class="page-header">
+          <h2>Movilidad y Rutas Seguras</h2>
+          <p class="subtitle">Compara tu viaje diario sin cálculos complejos y consulta rutas verificadas.</p>
+        </div>
+
+        <div class="desktop-grid-2">
+          <!-- Tarjeta Calculadora -->
+          <div class="card">
+            <h3>1. Compara tu viaje de hoy</h3>
+            <p class="card-desc">Descubre equivalencias cotidianas en segundos.</p>
+
+            <div class="form-group">
+              <label for="transportMode">Medio de transporte principal:</label>
+              <select id="transportMode">
+                <option value="auto">🚗 Auto particular (solo)</option>
+                <option value="taxi">🚕 Taxi / Aplicativo</option>
+                <option value="bus" selected>🚌 Bus / Metropolitano / Corredor</option>
+                <option value="tren">🚆 Tren Eléctrico</option>
+                <option value="bici">🚲 Bicicleta / Scooter</option>
+                <option value="caminata">🚶 Caminata</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="travelTime">
+                Tiempo aproximado de ida: <span class="range-value" id="timeLabel">30 min</span>
+              </label>
+              <input type="range" id="travelTime" min="10" max="90" step="5" value="30">
+              <div class="range-hints">
+                <span>10 min</span>
+                <span>45 min</span>
+                <span>90 min</span>
+              </div>
+            </div>
+
+            <button class="btn-primary" id="saveTripBtn">Registrar mi viaje de hoy</button>
+            <div class="feedback-toast" id="tripFeedback" role="status">
+              ✓ ¡Viaje registrado con éxito! No necesitas volver a ingresarlo hoy.
+            </div>
+          </div>
+
+          <!-- Tarjeta Resultados Visuales -->
+          <div class="card result-card">
+            <h3>2. Tu impacto equivalente</h3>
+            <div class="impact-meter">
+              <strong id="impactTitle">Impacto Moderado (Transporte Público)</strong>
+              <div class="bar-container">
+                <div class="bar-fill" id="impactBar"></div>
+              </div>
+              <p id="impactAdvice" class="muted-text">
+                Viajar en bus reduce hasta un 65% el impacto frente a ir solo en auto.
+              </p>
+
+              <div class="equivalency-box">
+                <div class="eq-item">
+                  <strong id="eqTrees">2</strong>
+                  <span>Árboles al mes para compensar</span>
+                </div>
+                <div class="eq-item">
+                  <strong id="eqSavings">S/ 140</strong>
+                  <span>Ahorro mensual vs. auto</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guía Ciclista -->
+        <div class="card">
+          <h3>🚲 Guía Segura para Ciclistas Universitarios</h3>
+          <p class="card-desc">Información verificada por la universidad para trasladarte con seguridad.</p>
+          <div class="desktop-grid-2">
+            <div class="route-item">
+              <span class="badge">Ruta Segregada</span>
+              <h4>Ciclovía Av. Universitaria / Av. Arequipa</h4>
+              <p class="muted-text-sm">Iluminación LED completa y vigilancia municipal de 6:00 a.m. a 10:00 p.m.</p>
+            </div>
+            <div class="route-item">
+              <span class="badge">Estacionamiento Campus</span>
+              <h4>Puerta 2 y Pabellón de Ingeniería</h4>
+              <p class="muted-text-sm">120 espacios techados con cámaras y acceso con carné universitario (Gratis).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: ACCIONES CON IMPACTO REAL, COSTO Y PRIORIDAD -->
+      <section id="tab-acciones" class="section">
+        <div class="page-header">
+          <h2>Acciones a tu Medida</h2>
+          <p class="subtitle">Filtra recomendaciones verificadas según tu presupuesto y tiempo. Tú eliges tus metas.</p>
+        </div>
+
+        <div class="card">
+          <div class="filters" role="group" aria-label="Filtrar recomendaciones">
+            <button class="filter-chip active" data-filter="all">Todas</button>
+            <button class="filter-chip" data-filter="gratis">💰 Sin costo (Ahorra)</button>
+            <button class="filter-chip" data-filter="alto">🌍 Mayor impacto</button>
+            <button class="filter-chip" data-filter="rapido">⚡ Rápidas en rutina</button>
+          </div>
+
+          <div id="actionsList" class="actions-grid"></div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: AUTONOMÍA DEL USUARIO Y SEGUIMIENTO DE METAS -->
+      <section id="tab-metas" class="section">
+        <div class="page-header">
+          <h2>Mis Metas Personalizadas</h2>
+          <p class="subtitle">Solo aparecen los hábitos que tú decidiste adoptar. Modifícalos cuando quieras.</p>
+        </div>
+
+        <div class="card">
+          <div id="myGoalsContainer" class="actions-grid">
+            <p class="muted-text">Aún no has seleccionado metas. Ve a "Acciones a tu Medida" para elegir las que se adapten a ti.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR (Solo visible en Móvil - Zona del pulgar) -->
+    <nav class="mobile-bottom-nav" role="tablist" aria-label="Navegación móvil">
+      <button class="tab-btn active" data-target="tab-movilidad">
+        <span class="nav-icon">🚲</span>
+        <span>Movilidad</span>
+      </button>
+      <button class="tab-btn" data-target="tab-acciones">
+        <span class="nav-icon">🌿</span>
+        <span>Acciones</span>
+      </button>
+      <button class="tab-btn" data-target="tab-metas">
+        <span class="nav-icon">🎯</span>
+        <span>Metas (<span id="goalCountMobile">0</span>)</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL DE PRIVACIDAD TRANSPARENTE -->
+  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <h3 class="modal-title">🔒 Compromiso de Privacidad</h3>
+      <p class="modal-intro">
+        Sabemos que tus hábitos son personales. Por eso garantizamos:
+      </p>
+      <ul class="privacy-list">
+        <li><strong>Anonimato:</strong> Tus registros diarios no se vinculan a tu nombre ni a evaluaciones académicas.</li>
+        <li><strong>Control total:</strong> Puedes borrar tu historial o dejar de registrar datos en cualquier momento.</li>
+        <li><strong>Uso exclusivo:</strong> La universidad solo ve estadísticas grupales para mejorar ciclovías y estacionamientos.</li>
+      </ul>
+      <button class="btn-primary" id="closePrivacy">Entendido</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
